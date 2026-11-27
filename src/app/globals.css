@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Paleta oficial baseada nas referencias da marca: Azul-escuro, Amarelo e Branco */
+  --color-navy: #0B2545;
+  --color-navy-dark: #061830;
+  --color-navy-deep: #041022;
+  --color-navy-light: #133A6A;
+  --color-accent: #F8B500;
+  --color-accent-hover: #FFCA28;
+  --color-accent-soft: #FFF8E1;
+  --color-surface: #F2F6FA;
+  --color-surface-soft: #F8FAFC;
+  --color-ink: #061830;
+  --color-ink-muted: #3A4E66;
+  --color-border-subtle: #D6E0EC;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #ffffff;
+    color: #061830;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #ffffff;
+    color: #061830;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  :focus-visible {
+    outline: 2px solid #f8b500;
+    outline-offset: 2px;
+  }
+
+  select.select-clean {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-image: none;
+  }
+}
+
+/* Grade tecnica industrial sutil para secoes em azul-escuro */
+.bg-tech-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-tech-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(11, 37, 69, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 37, 69, 0.045) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeInUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-delay-100 {
+  animation-delay: 100ms;
+}
+
+.animate-delay-200 {
+  animation-delay: 200ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-fade-up,
+  .animate-delay-100,
+  .animate-delay-200 {
+    animation: none !important;
+    transition: none !important;
+  }
+}
