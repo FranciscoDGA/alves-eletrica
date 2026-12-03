@@ -14,8 +14,9 @@ export function serializeJsonLd(data: Record<string, unknown>): string {
   return JSON.stringify(data).replace(/</g, "\\u003c");
 }
 
-function absoluteUrl(path: string): string {
-  const base = siteConfig.siteUrl.replace(/\/$/, "");
+function absoluteUrl(path: string): string | undefined {
+  if (!siteConfig.publicOrigin) return undefined;
+  const base = siteConfig.publicOrigin.replace(/\/$/, "");
   if (path === "/") return base;
   return `${base}${path.startsWith("/") ? path : `/${path}`}`;
 }
@@ -128,12 +129,15 @@ export function buildBreadcrumbJsonLd(
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    itemListElement: items.map((item, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      name: item.name,
-      item: absoluteUrl(item.path),
-    })),
+    itemListElement: items.map((item, index) => {
+      const resolvedItem = absoluteUrl(item.path);
+      return {
+        "@type": "ListItem",
+        position: index + 1,
+        name: item.name,
+        ...(resolvedItem ? { item: resolvedItem } : {}),
+      };
+    }),
   };
 }
 
@@ -157,6 +161,7 @@ export function buildServicesJsonLd(
     "@type": "ItemList",
     name: `Categorias de Serviços Elétricos — ${config.brandName}`,
     itemListElement: categories.map((category, index) => {
+      const serviceUrl = absoluteUrl(`/servicos#${category.slug}`);
       const serviceNode: Record<string, unknown> = {
         "@type": "Service",
         name: category.title,
@@ -167,7 +172,7 @@ export function buildServicesJsonLd(
           audienceType: category.audience,
         },
         provider,
-        url: absoluteUrl(`/servicos#${category.slug}`),
+        ...(serviceUrl ? { url: serviceUrl } : {}),
       };
 
       if (config.contact.serviceRegion) {
@@ -195,6 +200,7 @@ export function buildArticleJsonLd(article: {
   updatedAt?: string;
   authorName: string;
 }): Record<string, unknown> {
+  const articleUrl = absoluteUrl(`/conteudos/${article.slug}`);
   return {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -212,9 +218,13 @@ export function buildArticleJsonLd(article: {
       "@type": "Organization",
       name: siteConfig.brandName,
     },
-    mainEntityOfPage: {
-      "@type": "WebPage",
-      "@id": absoluteUrl(`/conteudos/${article.slug}`),
-    },
+    ...(articleUrl
+      ? {
+          mainEntityOfPage: {
+            "@type": "WebPage",
+            "@id": articleUrl,
+          },
+        }
+      : {}),
   };
 }

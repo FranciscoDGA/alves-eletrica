@@ -11,6 +11,7 @@ export type WhatsAppOrigin =
 export interface WhatsAppCallToAction {
   id: string;
   label: string;
+  fallbackLabel: string;
   description: string;
   origin: WhatsAppOrigin;
   suggestedService: string;
@@ -18,8 +19,7 @@ export interface WhatsAppCallToAction {
 }
 
 export const whatsappMessagesByOrigin: Record<WhatsAppOrigin, string> = {
-  geral:
-    "Olá! Gostaria de solicitar um orçamento com a Alves Elétrica.",
+  geral: "Olá! Gostaria de solicitar um orçamento com a Alves Elétrica.",
   profissional:
     "Olá! Gostaria de falar com um profissional da Alves Elétrica sobre uma demanda elétrica.",
   empresarial:
@@ -40,6 +40,7 @@ export const whatsappQuickActions: WhatsAppCallToAction[] = [
   {
     id: "orcamento",
     label: "Solicitar orçamento",
+    fallbackLabel: "Pedir orçamento",
     description: "Envie os detalhes do seu projeto ou necessidade",
     origin: "geral",
     suggestedService: "Orçamento Comercial / Corporativo",
@@ -48,6 +49,7 @@ export const whatsappQuickActions: WhatsAppCallToAction[] = [
   {
     id: "profissional",
     label: "Falar com um profissional",
+    fallbackLabel: "Solicitar contato",
     description: "Atendimento direto com Roberto Gomes",
     origin: "profissional",
     suggestedService: "Outros Serviços Elétricos",
@@ -56,6 +58,7 @@ export const whatsappQuickActions: WhatsAppCallToAction[] = [
   {
     id: "empresarial",
     label: "Solicitar atendimento empresarial",
+    fallbackLabel: "Atendimento empresarial",
     description: "Indústrias, galpões, empresas e contratos",
     origin: "empresarial",
     suggestedService: "Orçamento Industrial / Galpões",
@@ -102,10 +105,12 @@ export const whatsappOriginOptions: Array<{
 ];
 
 /**
- * Normaliza o numero configurado via variavel de ambiente ou configuracao central.
- * Nunca inventa um numero caso nao esteja configurado.
+ * Normaliza o número configurado via variável de ambiente.
+ * Nunca inventa um número caso não esteja configurado.
  */
-export function normalizeWhatsAppNumber(raw: string | null | undefined): string | null {
+export function normalizeWhatsAppNumber(
+  raw: string | null | undefined
+): string | null {
   const digits = raw?.replace(/\D/g, "") ?? "";
   if (digits.length < 10 || digits.length > 15) {
     return null;
@@ -140,10 +145,15 @@ export function buildWhatsAppLink(options?: {
     };
   }
 
-  const params = new URLSearchParams({
-    canal: "whatsapp",
-    origem: origin,
-  });
+  const matchedOrigin = whatsappOriginOptions.find(
+    (item) => item.origin === origin
+  );
+  const params = new URLSearchParams({ origem: origin });
+  if (matchedOrigin) {
+    params.set("perfil", matchedOrigin.clientType);
+  } else if (origin === "empresarial") {
+    params.set("perfil", "pessoa_juridica");
+  }
 
   return {
     href: `/contato?${params.toString()}`,

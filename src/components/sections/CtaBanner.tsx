@@ -13,8 +13,8 @@ interface CtaBannerProps {
 }
 
 export function CtaBanner({
-  title = "Precisa de um atendimento elétrico sério e confiável para sua empresa ou residência?",
-  description = "Descreva sua necessidade e receba retorno direto de Roberto Gomes para alinhamento técnico e elaboração de orçamento transparente.",
+  title = "Precisa de um atendimento elétrico para sua empresa ou residência?",
+  description = "Descreva sua demanda pelo formulário para alinhamento técnico e elaboração de orçamento transparente com Roberto Gomes.",
   sourceContext,
   whatsappOrigin = "profissional",
 }: CtaBannerProps) {
@@ -57,18 +57,31 @@ export function CtaBanner({
               <ArrowRight className="h-5 w-5" aria-hidden="true" />
             </ButtonLink>
 
-            <ButtonLink
-              href={whatsapp.href}
-              external={whatsapp.isExternal}
-              variant="outline-light"
-              size="lg"
-            >
-              <MessageCircle
-                className="h-5 w-5 text-accent"
-                aria-hidden="true"
-              />
-              Falar pelo WhatsApp
-            </ButtonLink>
+            {whatsapp.isConfigured ? (
+              <ButtonLink
+                href={whatsapp.href}
+                external
+                variant="outline-light"
+                size="lg"
+              >
+                <MessageCircle
+                  className="h-5 w-5 text-accent"
+                  aria-hidden="true"
+                />
+                Falar pelo WhatsApp
+              </ButtonLink>
+            ) : (
+              <ButtonLink
+                href={sourceContext === "Serviços" ? "/empresas" : "/servicos"}
+                variant="outline-light"
+                size="lg"
+              >
+                {sourceContext === "Serviços"
+                  ? "Atendimento empresarial"
+                  : "Ver categorias de serviços"}
+                <ArrowRight className="h-5 w-5" aria-hidden="true" />
+              </ButtonLink>
+            )}
           </div>
         </div>
       </Container>

@@ -54,6 +54,14 @@
     appearance: none;
     background-image: none;
   }
+
+  select.select-clean::picker-icon {
+    display: none;
+  }
+
+  select.select-clean::-ms-expand {
+    display: none;
+  }
 }
 
 /* Grade tecnica industrial sutil para secoes em azul-escuro */

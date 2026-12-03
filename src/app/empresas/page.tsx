@@ -98,25 +98,42 @@ export default function EmpresasPage() {
             </div>
 
             <div className="lg:col-span-6">
-              <figure className="overflow-hidden rounded-2xl border border-border-subtle bg-navy-dark shadow-lg">
-                <div className="relative aspect-[4/3] w-full">
-                  <Image
-                    src={siteConfig.illustrativeImages.corporate.src}
-                    alt={siteConfig.illustrativeImages.corporate.alt}
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 48vw"
-                    className="object-cover"
-                  />
-                  <span className="absolute right-3 bottom-3 rounded bg-navy-deep/85 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-slate-200 backdrop-blur-xs">
-                    Imagem ilustrativa
-                  </span>
-                </div>
-                <figcaption className="border-t border-white/10 px-5 py-3.5 text-xs text-slate-300">
-                  Fotografia ilustrativa de infraestrutura elétrica corporativa.
-                  Registros reais de obras executadas ficam exclusivamente na
-                  página de Projetos.
-                </figcaption>
-              </figure>
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-12">
+                <figure className="overflow-hidden rounded-2xl border border-border-subtle bg-navy-dark shadow-lg sm:col-span-7">
+                  <div className="relative aspect-[4/3] w-full sm:aspect-auto sm:h-[340px]">
+                    <Image
+                      src={siteConfig.illustrativeImages.corporate.src}
+                      alt={siteConfig.illustrativeImages.corporate.alt}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 28vw"
+                      className="object-cover"
+                    />
+                    <span className="absolute right-3 bottom-3 rounded bg-navy-deep/85 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-slate-200 backdrop-blur-xs">
+                      Imagem ilustrativa
+                    </span>
+                  </div>
+                </figure>
+
+                <figure className="overflow-hidden rounded-2xl border border-border-subtle bg-navy-dark shadow-lg sm:col-span-5">
+                  <div className="relative aspect-[3/4] w-full sm:aspect-auto sm:h-[340px]">
+                    <Image
+                      src={siteConfig.robertoPhotos.warehouseField.src}
+                      alt={siteConfig.robertoPhotos.warehouseField.alt}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 20vw"
+                      className="object-cover object-bottom"
+                    />
+                    <span className="absolute right-3 bottom-3 rounded bg-navy-deep/85 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-accent backdrop-blur-xs">
+                      Atuação em campo
+                    </span>
+                  </div>
+                </figure>
+              </div>
+              <p className="mt-3 text-xs text-ink-muted">
+                À esquerda: imagem ilustrativa de infraestrutura elétrica
+                corporativa. À direita: registro real de atuação profissional em
+                campo de Roberto Gomes em ambiente de galpão.
+              </p>
             </div>
           </div>
         </Container>

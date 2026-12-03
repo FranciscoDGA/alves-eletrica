@@ -7,7 +7,6 @@ import {
   AlertCircle,
   CheckCircle2,
   ChevronDown,
-  Info,
   Loader2,
   MessageCircle,
   Send,
@@ -112,7 +111,6 @@ export function ContactForm() {
       searchParams.get("servico") ||
       searchParams.get("assunto")
   );
-  const showWhatsAppFallbackNotice = searchParams.get("canal") === "whatsapp";
 
   const [tipoCliente, setTipoCliente] = useState<
     "pessoa_fisica" | "pessoa_juridica"
@@ -254,7 +252,7 @@ export function ContactForm() {
   const inputBase =
     "mt-1.5 block w-full rounded-md border border-border-subtle bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-slate-400 shadow-2xs transition-colors focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/15";
   const selectBase =
-    "select-clean block w-full appearance-none rounded-md border border-border-subtle bg-white py-2.5 pr-10 pl-3.5 text-sm text-ink shadow-2xs transition-colors focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/15";
+    "select-clean w-full appearance-none rounded-md border border-border-subtle bg-white py-2.5 pr-10 pl-3.5 text-sm text-ink shadow-2xs transition-colors focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/15";
 
   return (
     <form
@@ -271,23 +269,6 @@ export function ContactForm() {
           técnica e retorno direto.
         </p>
       </div>
-
-      {showWhatsAppFallbackNotice && (
-        <div
-          role="status"
-          className="mt-5 flex items-start gap-3 rounded-lg border border-navy/20 bg-surface-soft p-4 text-sm text-navy-dark"
-        >
-          <Info
-            className="mt-0.5 h-5 w-5 shrink-0 text-navy"
-            aria-hidden="true"
-          />
-          <p>
-            O número oficial de WhatsApp Business está em configuração. Preencha
-            o formulário abaixo informando seu WhatsApp para receber retorno
-            direto sobre a categoria selecionada.
-          </p>
-        </div>
-      )}
 
       {/* Tipo de cliente: Pessoa Fisica ou Juridica */}
       <fieldset className="mt-6">
@@ -656,7 +637,7 @@ export function ContactForm() {
         >
           <div className="flex items-start gap-3">
             <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700" />
-            <div>
+            <div className="min-w-0 flex-1">
               <p className="font-semibold">Solicitação enviada com sucesso</p>
               <p className="mt-1 leading-relaxed">{submitState.message}</p>
             </div>
@@ -672,9 +653,11 @@ export function ContactForm() {
         >
           <div className="flex items-start gap-3">
             <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-red-600" />
-            <div className="flex-1">
+            <div className="min-w-0 flex-1">
               <p className="font-semibold">Não foi possível concluir o envio</p>
-              <p className="mt-1 leading-relaxed">{submitState.message}</p>
+              <p className="mt-1 break-words leading-relaxed">
+                {submitState.message}
+              </p>
               {whatsappAlternative.isConfigured && (
                 <div className="mt-3">
                   <ButtonLink
@@ -682,9 +665,13 @@ export function ContactForm() {
                     external
                     variant="navy"
                     size="sm"
+                    className="w-full whitespace-normal text-center sm:w-auto sm:whitespace-nowrap"
                   >
-                    <MessageCircle className="h-4 w-4 text-accent" />
-                    Enviar diretamente pelo WhatsApp
+                    <MessageCircle
+                      className="h-4 w-4 shrink-0 text-accent"
+                      aria-hidden="true"
+                    />
+                    Enviar pelo WhatsApp
                   </ButtonLink>
                 </div>
               )}
@@ -715,7 +702,7 @@ export function ContactForm() {
           )}
         </Button>
 
-        {whatsappAlternative.isConfigured ? (
+        {whatsappAlternative.isConfigured && (
           <ButtonLink
             href={whatsappAlternative.href}
             external
@@ -724,13 +711,8 @@ export function ContactForm() {
             className="w-full sm:w-auto"
           >
             <MessageCircle className="h-4 w-4 text-navy" aria-hidden="true" />
-            Preferir falar pelo WhatsApp
+            Falar pelo WhatsApp
           </ButtonLink>
-        ) : (
-          <span className="text-xs text-ink-muted">
-            Alternativa via WhatsApp será habilitada assim que o número
-            comercial for configurado.
-          </span>
         )}
       </div>
     </form>

@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import { getWhatsAppHref, siteConfig } from "@/config/site";
 import { whatsappOriginOptions } from "@/config/whatsapp";
-import { buildPageMetadata } from "@/lib/seo";
+import { buildPageMetadata, withConfirmedRegion } from "@/lib/seo";
 import { PageHero } from "@/components/layout/PageHero";
 import { Container } from "@/components/layout/Container";
 import { ContactForm } from "@/components/forms/ContactForm";
@@ -20,19 +20,28 @@ import { ButtonLink } from "@/components/ui/Button";
 
 export const metadata = buildPageMetadata({
   title: "Contato e Orçamento",
-  description:
-    "Solicite um orçamento com a Alves Elétrica para projetos empresariais, industriais, comerciais ou residenciais.",
+  description: withConfirmedRegion(
+    "Solicite um orçamento com a Alves Elétrica para demandas elétricas empresariais, industriais, comerciais, condominiais ou residenciais."
+  ),
   path: "/contato",
 });
 
 export default function ContatoPage() {
   const whatsapp = getWhatsAppHref("profissional");
 
+  const hasConfirmedDirectChannels = Boolean(
+    whatsapp.isConfigured ||
+      siteConfig.contact.phoneDisplay ||
+      siteConfig.contact.email ||
+      siteConfig.contact.serviceRegion ||
+      siteConfig.contact.businessHours
+  );
+
   return (
     <>
       <PageHero
         kicker="Contato"
-        title="Solicite um orçamento ou fale diretamente sobre sua demanda"
+        title="Solicite um orçamento ou envie sua demanda elétrica"
         description="Atendemos empresas de médio e grande porte, pequenas empresas, condomínios e clientes residenciais com comunicação transparente e retorno direto."
         breadcrumbLabel="Contato"
         breadcrumbPath="/contato"
@@ -41,7 +50,7 @@ export default function ContatoPage() {
       <section className="bg-surface py-14 sm:py-20">
         <Container>
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
-            {/* Formulario */}
+            {/* Formulário */}
             <div className="lg:col-span-8">
               <Suspense
                 fallback={
@@ -54,129 +63,124 @@ export default function ContatoPage() {
               </Suspense>
             </div>
 
-            {/* Painel lateral de canais */}
+            {/* Painel lateral — exibe somente canais realmente configurados e confirmados */}
             <aside className="space-y-6 lg:col-span-4">
               <div className="rounded-2xl border border-navy/15 bg-navy-dark p-6 text-white shadow-md sm:p-7">
                 <span className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-accent">
-                  Canais de Atendimento
+                  Atendimento Direto
                 </span>
 
                 <h2 className="mt-3 font-display text-xl font-bold text-white">
-                  Falar com um profissional
+                  Conduzido por {siteConfig.ownerName}
                 </h2>
                 <p className="mt-2 text-sm leading-relaxed text-slate-300">
-                  Atendimento conduzido por{" "}
-                  <strong className="text-white">{siteConfig.ownerName}</strong>{" "}
-                  — {siteConfig.experienceYears} anos de experiência profissional
-                  em serviços elétricos.
+                  {siteConfig.experienceYears} anos de experiência profissional
+                  em serviços elétricos para demandas empresariais e
+                  residenciais.
                 </p>
 
-                <dl className="mt-6 space-y-4 border-t border-white/12 pt-5 text-sm">
-                  <div className="flex items-start gap-3">
-                    <MessageCircle
-                      className="mt-0.5 h-5 w-5 shrink-0 text-accent"
-                      aria-hidden="true"
-                    />
-                    <div>
-                      <dt className="text-xs uppercase tracking-wider text-slate-400">
-                        WhatsApp Business
-                      </dt>
-                      <dd className="mt-0.5 text-slate-100">
-                        {whatsapp.isConfigured ? (
-                          <a
-                            href={whatsapp.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="font-semibold text-accent hover:underline"
-                          >
-                            {siteConfig.contact.phoneDisplay ??
-                              "Iniciar conversa no WhatsApp"}
-                          </a>
-                        ) : (
-                          <span className="text-slate-300">
-                            Número comercial em fase de definição
-                          </span>
-                        )}
-                      </dd>
-                    </div>
-                  </div>
-
-                  {siteConfig.contact.phoneDisplay && (
-                    <div className="flex items-start gap-3">
-                      <Phone
-                        className="mt-0.5 h-5 w-5 shrink-0 text-accent"
-                        aria-hidden="true"
-                      />
-                      <div>
-                        <dt className="text-xs uppercase tracking-wider text-slate-400">
-                          Telefone
-                        </dt>
-                        <dd className="mt-0.5 text-slate-100">
-                          {siteConfig.contact.phoneDisplay}
-                        </dd>
+                {hasConfirmedDirectChannels && (
+                  <dl className="mt-6 space-y-4 border-t border-white/12 pt-5 text-sm">
+                    {whatsapp.isConfigured && (
+                      <div className="flex items-start gap-3">
+                        <MessageCircle
+                          className="mt-0.5 h-5 w-5 shrink-0 text-accent"
+                          aria-hidden="true"
+                        />
+                        <div>
+                          <dt className="text-xs uppercase tracking-wider text-slate-400">
+                            WhatsApp Business
+                          </dt>
+                          <dd className="mt-0.5 text-slate-100">
+                            <a
+                              href={whatsapp.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="font-semibold text-accent hover:underline"
+                            >
+                              {siteConfig.contact.phoneDisplay ??
+                                "Iniciar conversa no WhatsApp"}
+                            </a>
+                          </dd>
+                        </div>
                       </div>
-                    </div>
-                  )}
+                    )}
 
-                  <div className="flex items-start gap-3">
-                    <Mail
-                      className="mt-0.5 h-5 w-5 shrink-0 text-accent"
-                      aria-hidden="true"
-                    />
-                    <div>
-                      <dt className="text-xs uppercase tracking-wider text-slate-400">
-                        E-mail profissional
-                      </dt>
-                      <dd className="mt-0.5 text-slate-100">
-                        {siteConfig.contact.email ? (
-                          <a
-                            href={`mailto:${siteConfig.contact.email}`}
-                            className="hover:text-accent"
-                          >
-                            {siteConfig.contact.email}
-                          </a>
-                        ) : (
-                          <span className="text-slate-300">
-                            Em definição — utilize o formulário ao lado
-                          </span>
-                        )}
-                      </dd>
-                    </div>
-                  </div>
+                    {siteConfig.contact.phoneDisplay &&
+                      !whatsapp.isConfigured && (
+                        <div className="flex items-start gap-3">
+                          <Phone
+                            className="mt-0.5 h-5 w-5 shrink-0 text-accent"
+                            aria-hidden="true"
+                          />
+                          <div>
+                            <dt className="text-xs uppercase tracking-wider text-slate-400">
+                              Telefone
+                            </dt>
+                            <dd className="mt-0.5 text-slate-100">
+                              {siteConfig.contact.phoneDisplay}
+                            </dd>
+                          </div>
+                        </div>
+                      )}
 
-                  <div className="flex items-start gap-3">
-                    <MapPin
-                      className="mt-0.5 h-5 w-5 shrink-0 text-accent"
-                      aria-hidden="true"
-                    />
-                    <div>
-                      <dt className="text-xs uppercase tracking-wider text-slate-400">
-                        Região de atendimento
-                      </dt>
-                      <dd className="mt-0.5 text-slate-100">
-                        {siteConfig.contact.serviceRegion ??
-                          "Informe sua cidade no formulário para confirmação de atendimento"}
-                      </dd>
-                    </div>
-                  </div>
-
-                  {siteConfig.contact.businessHours && (
-                    <div className="flex items-start gap-3">
-                      <Clock
-                        className="mt-0.5 h-5 w-5 shrink-0 text-accent"
-                        aria-hidden="true"
-                      />
-                      <div>
-                        <dt className="text-xs uppercase tracking-wider text-slate-400">
-                          Horário
-                        </dt>
-                        <dd className="mt-0.5 text-slate-100">
-                          {siteConfig.contact.businessHours}
-                        </dd>
+                    {siteConfig.contact.email && (
+                      <div className="flex items-start gap-3">
+                        <Mail
+                          className="mt-0.5 h-5 w-5 shrink-0 text-accent"
+                          aria-hidden="true"
+                        />
+                        <div>
+                          <dt className="text-xs uppercase tracking-wider text-slate-400">
+                            E-mail comercial
+                          </dt>
+                          <dd className="mt-0.5 text-slate-100">
+                            <a
+                              href={`mailto:${siteConfig.contact.email}`}
+                              className="hover:text-accent"
+                            >
+                              {siteConfig.contact.email}
+                            </a>
+                          </dd>
+                        </div>
                       </div>
-                    </div>
-                  )}
-                </dl>
+                    )}
+
+                    {siteConfig.contact.serviceRegion && (
+                      <div className="flex items-start gap-3">
+                        <MapPin
+                          className="mt-0.5 h-5 w-5 shrink-0 text-accent"
+                          aria-hidden="true"
+                        />
+                        <div>
+                          <dt className="text-xs uppercase tracking-wider text-slate-400">
+                            Região de atendimento
+                          </dt>
+                          <dd className="mt-0.5 text-slate-100">
+                            {siteConfig.contact.serviceRegion}
+                          </dd>
+                        </div>
+                      </div>
+                    )}
+
+                    {siteConfig.contact.businessHours && (
+                      <div className="flex items-start gap-3">
+                        <Clock
+                          className="mt-0.5 h-5 w-5 shrink-0 text-accent"
+                          aria-hidden="true"
+                        />
+                        <div>
+                          <dt className="text-xs uppercase tracking-wider text-slate-400">
+                            Horário
+                          </dt>
+                          <dd className="mt-0.5 text-slate-100">
+                            {siteConfig.contact.businessHours}
+                          </dd>
+                        </div>
+                      </div>
+                    )}
+                  </dl>
+                )}
 
                 {whatsapp.isConfigured && (
                   <div className="mt-6">
@@ -188,20 +192,21 @@ export default function ContatoPage() {
                       className="w-full"
                     >
                       <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                      Falar com um profissional
+                      Falar pelo WhatsApp
                     </ButtonLink>
                   </div>
                 )}
               </div>
 
-              {/* Atalhos por origem no WhatsApp */}
+              {/* Atalhos direcionados por tipo de demanda */}
               <div className="rounded-2xl border border-border-subtle bg-white p-6">
                 <h3 className="font-display text-sm font-bold text-navy-dark">
                   Atendimento direcionado por demanda
                 </h3>
                 <p className="mt-1 text-xs leading-relaxed text-ink-muted">
-                  Escolha a origem do seu orçamento para iniciar o contato já
-                  classificado:
+                  {whatsapp.isConfigured
+                    ? "Escolha o assunto para iniciar a conversa já direcionada no WhatsApp:"
+                    : "Selecione o tipo de demanda para preencher automaticamente a categoria no formulário:"}
                 </p>
                 <ul className="mt-3.5 space-y-2">
                   {whatsappOriginOptions.map((item) => {
@@ -218,12 +223,18 @@ export default function ContatoPage() {
                             className={classes}
                           >
                             <span>{item.label}</span>
-                            <ArrowUpRight className="h-3.5 w-3.5 text-navy" />
+                            <ArrowUpRight
+                              className="h-3.5 w-3.5 text-navy"
+                              aria-hidden="true"
+                            />
                           </a>
                         ) : (
                           <Link href={target.href} className={classes}>
                             <span>{item.label}</span>
-                            <ArrowUpRight className="h-3.5 w-3.5 text-navy" />
+                            <ArrowUpRight
+                              className="h-3.5 w-3.5 text-navy"
+                              aria-hidden="true"
+                            />
                           </Link>
                         )}
                       </li>
@@ -244,8 +255,8 @@ export default function ContatoPage() {
                     </h3>
                     <p className="mt-1.5 text-xs leading-relaxed text-ink-muted">
                       Informe o tipo de imóvel ou operação, a cidade, o prazo
-                      desejado e se busca atendimento pontual ou contrato de
-                      manutenção.
+                      desejado e se busca atendimento pontual ou avaliação para
+                      manutenção periódica.
                     </p>
                   </div>
                 </div>

@@ -3,7 +3,14 @@ import { siteConfig } from "@/config/site";
 import { getPublishedArticles } from "@/content/articles";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = siteConfig.siteUrl.replace(/\/$/, "");
+  // Usa exclusivamente a origem pública configurada/Vercel — nunca localhost em produção.
+  // Caso não haja origem pública (ex.: ambiente local sem NEXT_PUBLIC_SITE_URL), retorna vazio
+  // para impedir emissão de URLs http://localhost:3000 no sitemap.
+  if (!siteConfig.publicOrigin) {
+    return [];
+  }
+
+  const baseUrl = siteConfig.publicOrigin.replace(/\/$/, "");
   const lastModified = new Date();
 
   const staticRoutes: Array<{

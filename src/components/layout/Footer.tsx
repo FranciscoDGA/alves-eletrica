@@ -1,16 +1,30 @@
 import React from "react";
 import Link from "next/link";
-import { Clock, Mail, MapPin, MessageCircle, Phone, ShieldCheck } from "lucide-react";
+import {
+  ArrowRight,
+  Clock,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Phone,
+  ShieldCheck,
+} from "lucide-react";
 import { footerServiceLinks, mainNavItems } from "@/config/navigation";
 import { getWhatsAppHref, siteConfig } from "@/config/site";
 import { BrandMark } from "@/components/ui/BrandMark";
 import { Container } from "@/components/layout/Container";
 
 export function Footer() {
-  const whatsapp = getWhatsAppHref(
-    "Olá! Vim pelo site da Alves Elétrica e gostaria de mais informações."
-  );
+  const whatsapp = getWhatsAppHref("geral");
   const currentYear = new Date().getFullYear();
+
+  const hasDirectChannels = Boolean(
+    whatsapp.isConfigured ||
+      siteConfig.contact.phoneDisplay ||
+      siteConfig.contact.email ||
+      siteConfig.contact.serviceRegion ||
+      siteConfig.contact.businessHours
+  );
 
   return (
     <footer className="border-t border-white/10 bg-navy-deep text-slate-300">
@@ -20,21 +34,24 @@ export function Footer() {
           <div className="lg:col-span-4">
             <BrandMark variant="dark" />
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-slate-300">
-              {siteConfig.slogan} Atuação conduzida por{" "}
+              Soluções elétricas conduzidas por{" "}
               <strong className="font-semibold text-white">
                 {siteConfig.ownerName}
-              </strong>
-              , com {siteConfig.experienceYears} anos de experiência profissional
-              em serviços elétricos para empresas, indústrias, comércios e
-              residências.
+              </strong>{" "}
+              ({siteConfig.experienceYears} anos de experiência profissional)
+              para ambientes industriais, comerciais, condominiais e
+              residenciais.
             </p>
             <div className="mt-5 inline-flex items-center gap-2 rounded-md border border-accent/25 bg-navy/60 px-3 py-2 text-xs text-slate-200">
-              <ShieldCheck className="h-4 w-4 shrink-0 text-accent" aria-hidden="true" />
-              <span>Garantia conforme condições dos serviços contratados.</span>
+              <ShieldCheck
+                className="h-4 w-4 shrink-0 text-accent"
+                aria-hidden="true"
+              />
+              <span>Garantia conforme condições de cada serviço contratado.</span>
             </div>
           </div>
 
-          {/* Coluna 2: Navegacao */}
+          {/* Coluna 2: Navegação */}
           <div className="lg:col-span-2">
             <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-accent">
               Navegação
@@ -61,7 +78,7 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Coluna 3: Servicos */}
+          {/* Coluna 3: Áreas de atuação */}
           <div className="lg:col-span-3">
             <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-accent">
               Áreas de Atuação
@@ -80,105 +97,100 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Coluna 4: Contatos e canais */}
+          {/* Coluna 4: Somente canais confirmados + formulário */}
           <div className="lg:col-span-3">
             <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-accent">
-              Atendimento e Contato
+              Atendimento e Orçamento
             </h2>
-            <ul className="mt-4 space-y-3 text-sm">
-              <li className="flex items-start gap-2.5">
-                <MessageCircle
-                  className="mt-0.5 h-4 w-4 shrink-0 text-accent"
-                  aria-hidden="true"
-                />
-                {whatsapp.isConfigured ? (
-                  <a
-                    href={whatsapp.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="transition-colors hover:text-white"
-                  >
-                    WhatsApp:{" "}
-                    {siteConfig.contact.phoneDisplay ?? "Atendimento direto"}
-                  </a>
-                ) : (
-                  <Link
-                    href={whatsapp.href}
-                    className="transition-colors hover:text-white"
-                  >
-                    WhatsApp:{" "}
-                    <span className="text-slate-400">
-                      canal em ativação — fale pelo formulário
-                    </span>
-                  </Link>
+
+            {hasDirectChannels ? (
+              <ul className="mt-4 space-y-3 text-sm">
+                {whatsapp.isConfigured && (
+                  <li className="flex items-start gap-2.5">
+                    <MessageCircle
+                      className="mt-0.5 h-4 w-4 shrink-0 text-accent"
+                      aria-hidden="true"
+                    />
+                    <a
+                      href={whatsapp.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="transition-colors hover:text-white"
+                    >
+                      WhatsApp:{" "}
+                      {siteConfig.contact.phoneDisplay ?? "Conversar agora"}
+                    </a>
+                  </li>
                 )}
-              </li>
 
-              {siteConfig.contact.phoneDisplay && (
-                <li className="flex items-start gap-2.5">
-                  <Phone
-                    className="mt-0.5 h-4 w-4 shrink-0 text-accent"
-                    aria-hidden="true"
-                  />
-                  <span>{siteConfig.contact.phoneDisplay}</span>
-                </li>
-              )}
-
-              <li className="flex items-start gap-2.5">
-                <Mail
-                  className="mt-0.5 h-4 w-4 shrink-0 text-accent"
-                  aria-hidden="true"
-                />
-                {siteConfig.contact.email ? (
-                  <a
-                    href={`mailto:${siteConfig.contact.email}`}
-                    className="transition-colors hover:text-white"
-                  >
-                    {siteConfig.contact.email}
-                  </a>
-                ) : (
-                  <span className="text-slate-400">
-                    E-mail profissional em definição
-                  </span>
+                {siteConfig.contact.phoneDisplay && !whatsapp.isConfigured && (
+                  <li className="flex items-start gap-2.5">
+                    <Phone
+                      className="mt-0.5 h-4 w-4 shrink-0 text-accent"
+                      aria-hidden="true"
+                    />
+                    <span>{siteConfig.contact.phoneDisplay}</span>
+                  </li>
                 )}
-              </li>
 
-              {siteConfig.contact.serviceRegion && (
-                <li className="flex items-start gap-2.5">
-                  <MapPin
-                    className="mt-0.5 h-4 w-4 shrink-0 text-accent"
-                    aria-hidden="true"
-                  />
-                  <span>{siteConfig.contact.serviceRegion}</span>
-                </li>
-              )}
+                {siteConfig.contact.email && (
+                  <li className="flex items-start gap-2.5">
+                    <Mail
+                      className="mt-0.5 h-4 w-4 shrink-0 text-accent"
+                      aria-hidden="true"
+                    />
+                    <a
+                      href={`mailto:${siteConfig.contact.email}`}
+                      className="transition-colors hover:text-white"
+                    >
+                      {siteConfig.contact.email}
+                    </a>
+                  </li>
+                )}
 
-              {siteConfig.contact.businessHours && (
-                <li className="flex items-start gap-2.5">
-                  <Clock
-                    className="mt-0.5 h-4 w-4 shrink-0 text-accent"
-                    aria-hidden="true"
-                  />
-                  <span>{siteConfig.contact.businessHours}</span>
-                </li>
-              )}
-            </ul>
+                {siteConfig.contact.serviceRegion && (
+                  <li className="flex items-start gap-2.5">
+                    <MapPin
+                      className="mt-0.5 h-4 w-4 shrink-0 text-accent"
+                      aria-hidden="true"
+                    />
+                    <span>{siteConfig.contact.serviceRegion}</span>
+                  </li>
+                )}
+
+                {siteConfig.contact.businessHours && (
+                  <li className="flex items-start gap-2.5">
+                    <Clock
+                      className="mt-0.5 h-4 w-4 shrink-0 text-accent"
+                      aria-hidden="true"
+                    />
+                    <span>{siteConfig.contact.businessHours}</span>
+                  </li>
+                )}
+              </ul>
+            ) : (
+              <p className="mt-4 text-sm leading-relaxed text-slate-300">
+                Envie os detalhes da sua demanda pelo formulário online para
+                avaliação técnica e retorno direto.
+              </p>
+            )}
 
             <div className="mt-5">
               <Link
                 href="/contato"
-                className="inline-flex items-center gap-2 rounded-md border border-accent/40 bg-accent/10 px-3.5 py-2 text-xs font-semibold uppercase tracking-wider text-accent transition-colors hover:bg-accent hover:text-navy-dark"
+                className="inline-flex items-center gap-2 rounded-md border border-accent/50 bg-accent/10 px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-accent transition-colors hover:bg-accent hover:text-navy-dark"
               >
-                Solicitar Orçamento Online
+                Solicitar Orçamento
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
             </div>
           </div>
         </div>
       </Container>
 
-      {/* Barra inferior */}
+      {/* Barra inferior com folga inferior para nunca ser coberta pelo botão flutuante */}
       <div className="border-t border-white/10 bg-black/20">
-        <Container className="flex flex-col items-start justify-between gap-3 py-5 text-xs text-slate-400 sm:flex-row sm:items-center">
+        <Container className="flex flex-col items-start justify-between gap-3 pt-5 pb-20 text-xs text-slate-400 sm:flex-row sm:items-center sm:pb-6">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
             <span>
               © {currentYear} {siteConfig.brandName}. Responsável:{" "}

@@ -27,6 +27,15 @@ const illustrativeVisualStrip = [
   },
 ] as const;
 
+const categoryShortBadge: Record<string, string> = {
+  "industrial-galpoes": "Industrial",
+  "comercial-corporativo": "Corporativo",
+  "condominios-predios": "Predial",
+  conteineres: "Modular",
+  "manutencao-avaliacao": "Manutenção",
+  residencial: "Residencial",
+};
+
 export function ServicesPreviewSection() {
   return (
     <section className="relative border-b border-border-subtle bg-surface py-16 sm:py-20 lg:py-24">
@@ -96,7 +105,7 @@ export function ServicesPreviewSection() {
                     <ServiceIcon name={category.icon} className="h-5 w-5" />
                   </div>
                   <span className="rounded-full border border-navy/15 bg-navy-dark px-3 py-1 font-mono text-[11px] font-semibold text-accent">
-                    Sob avaliação
+                    {categoryShortBadge[category.id] ?? "Elétrica"}
                   </span>
                 </div>
 

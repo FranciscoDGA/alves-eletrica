@@ -129,20 +129,37 @@ export default function SobrePage() {
                 </dl>
               </div>
 
-              <figure className="overflow-hidden rounded-2xl border border-navy/15 bg-navy-dark shadow-md">
-                <div className="relative aspect-[16/10] w-full overflow-hidden">
-                  <Image
-                    src={siteConfig.illustrativeImages.commercialPanel.src}
-                    alt={siteConfig.illustrativeImages.commercialPanel.alt}
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 40vw"
-                    className="scale-[1.04] object-cover"
-                  />
-                  <span className="absolute right-3 bottom-3 rounded bg-navy-deep/85 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-slate-200">
-                    Imagem ilustrativa
-                  </span>
-                </div>
-              </figure>
+              <div className="grid grid-cols-2 gap-4">
+                <figure className="overflow-hidden rounded-2xl border border-navy/15 bg-navy-dark shadow-md">
+                  <div className="relative aspect-[3/4] w-full overflow-hidden">
+                    <Image
+                      src={siteConfig.robertoPhotos.panelField.src}
+                      alt={siteConfig.robertoPhotos.panelField.alt}
+                      fill
+                      sizes="(max-width: 1024px) 50vw, 20vw"
+                      className="object-cover object-top"
+                    />
+                  </div>
+                  <figcaption className="border-t border-white/10 px-3 py-2.5 text-[11px] leading-snug text-slate-300">
+                    Roberto Gomes em campo junto a painel elétrico.
+                  </figcaption>
+                </figure>
+
+                <figure className="overflow-hidden rounded-2xl border border-navy/15 bg-navy-dark shadow-md">
+                  <div className="relative aspect-[3/4] w-full overflow-hidden">
+                    <Image
+                      src={siteConfig.robertoPhotos.platformField.src}
+                      alt={siteConfig.robertoPhotos.platformField.alt}
+                      fill
+                      sizes="(max-width: 1024px) 50vw, 20vw"
+                      className="object-cover object-center"
+                    />
+                  </div>
+                  <figcaption className="border-t border-white/10 px-3 py-2.5 text-[11px] leading-snug text-slate-300">
+                    Atuação técnica em estrutura de galpão.
+                  </figcaption>
+                </figure>
+              </div>
             </aside>
           </div>
         </Container>

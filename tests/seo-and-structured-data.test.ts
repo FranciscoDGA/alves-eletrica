@@ -8,8 +8,8 @@ import {
   buildServicesJsonLd,
   serializeJsonLd,
 } from "../src/lib/structured-data.ts";
-import { buildPageMetadata } from "../src/lib/seo.ts";
-import { normalizeSiteUrl } from "../src/config/site.ts";
+import { buildPageMetadata, getCanonicalUrl } from "../src/lib/seo.ts";
+import { normalizeSiteUrl, resolveSiteUrlConfig } from "../src/config/site.ts";
 import { serviceCategories } from "../src/content/services.ts";
 import { editorialTopics, getPublishedArticles } from "../src/content/articles.ts";
 
@@ -93,6 +93,41 @@ test("Metadata por página gera Open Graph (com imagem), Twitter Cards e sem can
 test("Estrutura editorial possui os 6 pilares planejados e zero artigos superficiais publicados", () => {
   assert.equal(editorialTopics.length, 6);
   assert.equal(getPublishedArticles().length, 0);
+});
+
+test("resolveSiteUrlConfig nunca expõe localhost como publicOrigin nem habilita indexação em preview", () => {
+  const local = resolveSiteUrlConfig({});
+  assert.equal(local.publicOrigin, null);
+  assert.equal(local.allowIndexing, false);
+
+  const preview = resolveSiteUrlConfig({
+    VERCEL_ENV: "preview",
+    VERCEL_URL: "alves-eletrica-git-feat.vercel.app",
+    NEXT_PUBLIC_SITE_URL: "https://alveseletrica.com.br",
+  });
+  assert.equal(preview.isPreviewDeploy, true);
+  assert.equal(preview.allowIndexing, false);
+
+  const prodUnconfirmed = resolveSiteUrlConfig({
+    VERCEL_ENV: "production",
+    VERCEL_PROJECT_PRODUCTION_URL: "alves-eletrica.vercel.app",
+  });
+  assert.equal(prodUnconfirmed.publicOrigin, "https://alves-eletrica.vercel.app");
+  assert.equal(prodUnconfirmed.hasConfirmedPublicDomain, false);
+  assert.equal(prodUnconfirmed.allowIndexing, false);
+
+  const prodConfirmed = resolveSiteUrlConfig({
+    VERCEL_ENV: "production",
+    NEXT_PUBLIC_SITE_URL: "https://alveseletrica.com.br",
+  });
+  assert.equal(prodConfirmed.publicOrigin, "https://alveseletrica.com.br");
+  assert.equal(prodConfirmed.hasConfirmedPublicDomain, true);
+  assert.equal(prodConfirmed.allowIndexing, true);
+  assert.equal(
+    getCanonicalUrl("/servicos", prodConfirmed.publicOrigin),
+    "https://alveseletrica.com.br/servicos"
+  );
+  assert.equal(getCanonicalUrl("/servicos", null), undefined);
 });
 
 test("serializeJsonLd escapa caractere < para prevenir injeção de tag </script> (XSS)", () => {

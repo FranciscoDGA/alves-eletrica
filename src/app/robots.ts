@@ -2,7 +2,9 @@ import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site";
 
 export default function robots(): MetadataRoute.Robots {
-  if (!siteConfig.allowIndexing) {
+  // Bloqueia rastreamento em ambientes de preview ou enquanto a URL pública
+  // oficial de produção não estiver confirmada/autorizada para indexação.
+  if (!siteConfig.allowIndexing || !siteConfig.publicOrigin) {
     return {
       rules: {
         userAgent: "*",
@@ -17,6 +19,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: ["/api/"],
     },
-    sitemap: `${siteConfig.siteUrl.replace(/\/$/, "")}/sitemap.xml`,
+    sitemap: `${siteConfig.publicOrigin.replace(/\/$/, "")}/sitemap.xml`,
   };
 }

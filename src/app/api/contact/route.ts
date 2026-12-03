@@ -79,7 +79,7 @@ export async function POST(request: NextRequest) {
         {
           ok: false,
           message:
-            "Muitas tentativas em pouco tempo. Aguarde alguns minutos e tente novamente ou utilize o WhatsApp.",
+            "Muitas tentativas em pouco tempo. Aguarde alguns minutos e tente novamente.",
         },
         429,
         { "Retry-After": String(rate.retryAfterSeconds) }
@@ -185,7 +185,7 @@ export async function POST(request: NextRequest) {
           ok: false,
           code: "DELIVERY_FAILED",
           message:
-            "Houve uma instabilidade temporária ao registrar sua solicitação. Por favor, tente novamente em instantes ou fale conosco pelo WhatsApp.",
+            "Houve uma instabilidade temporária ao registrar sua solicitação. Por favor, tente novamente em alguns instantes.",
         },
         502
       );

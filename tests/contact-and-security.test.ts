@@ -6,6 +6,7 @@ import {
   normalizeWhatsAppNumber,
   whatsappMessagesByOrigin,
 } from "../src/config/whatsapp.ts";
+import { getWhatsAppHref, siteConfig } from "../src/config/site.ts";
 import {
   buildSubmissionFingerprint,
   checkRateLimit,
@@ -79,7 +80,7 @@ test("WhatsApp nunca inventa número quando não configurado e gera fallback seg
   const link = buildWhatsAppLink({ digits: null, origin: "industrial" });
   assert.equal(link.isConfigured, false);
   assert.equal(link.isExternal, false);
-  assert.equal(link.href, "/contato?canal=whatsapp&origem=industrial");
+  assert.equal(link.href, "/contato?origem=industrial&perfil=pessoa_juridica");
   assert.equal(link.message, whatsappMessagesByOrigin.industrial);
 });
 
@@ -104,6 +105,20 @@ test("WhatsApp gera URL wa.me com mensagens distintas por origem quando configur
     seenMessages.add(link.message);
   }
   assert.equal(seenMessages.size, 5);
+});
+
+test("WhatsApp oficial de Roberto Gomes (+55 94 8419-6062) abre conversa direta com mensagem contextual", () => {
+  assert.equal(siteConfig.contact.whatsappDigits, "559484196062");
+  assert.equal(siteConfig.contact.hasWhatsApp, true);
+  const industrialLink = getWhatsAppHref("industrial");
+  assert.equal(industrialLink.isConfigured, true);
+  assert.equal(industrialLink.isExternal, true);
+  assert.ok(
+    industrialLink.href.startsWith("https://wa.me/559484196062?text=")
+  );
+  assert.ok(
+    decodeURIComponent(industrialLink.href).includes("orçamento industrial")
+  );
 });
 
 test("Anti-spam detecta honeypot preenchido e envio instantâneo", () => {

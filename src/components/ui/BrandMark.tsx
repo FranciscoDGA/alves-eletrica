@@ -3,6 +3,7 @@ import React from "react";
 interface BrandMarkProps {
   variant?: "dark" | "light";
   compact?: boolean;
+  hideSubtitleBelow2xl?: boolean;
   className?: string;
 }
 
@@ -14,6 +15,7 @@ interface BrandMarkProps {
 export function BrandMark({
   variant = "dark",
   compact = false,
+  hideSubtitleBelow2xl = false,
   className = "",
 }: BrandMarkProps) {
   const isDarkBg = variant === "dark";
@@ -68,8 +70,8 @@ export function BrandMark({
 
       <div className="flex flex-col leading-none">
         <span
-          className={`font-display font-extrabold tracking-[0.06em] ${primaryText} ${
-            compact ? "text-base" : "text-lg sm:text-xl"
+          className={`whitespace-nowrap font-display font-extrabold tracking-[0.05em] ${primaryText} ${
+            compact ? "text-base" : "text-base sm:text-lg 2xl:text-xl"
           }`}
         >
           ALVES{" "}
@@ -77,7 +79,9 @@ export function BrandMark({
         </span>
         {!compact && (
           <span
-            className={`mt-1 hidden font-mono text-[9px] font-medium uppercase tracking-[0.14em] sm:block sm:text-[10px] sm:tracking-[0.18em] ${subText}`}
+            className={`mt-1 hidden whitespace-nowrap font-mono text-[9px] font-medium uppercase tracking-[0.14em] sm:text-[10px] sm:tracking-[0.16em] ${subText} ${
+              hideSubtitleBelow2xl ? "sm:block lg:hidden 2xl:block" : "sm:block"
+            }`}
           >
             Soluções Elétricas Profissionais
           </span>

@@ -21,10 +21,17 @@ export function withConfirmedRegion(baseText: string): string {
   return `${baseText} Atendimento em ${region}.`;
 }
 
-export function getCanonicalUrl(path: string): string | undefined {
-  if (!siteConfig.hasOfficialDomain) return undefined;
-  const base = siteConfig.siteUrl.replace(/\/$/, "");
-  const normalizedPath = path === "/" ? "" : path.startsWith("/") ? path : `/${path}`;
+/**
+ * Retorna canonical absoluto usando a origem pública configurada (nunca localhost).
+ */
+export function getCanonicalUrl(
+  path: string,
+  origin: string | null = siteConfig.publicOrigin
+): string | undefined {
+  if (!origin) return undefined;
+  const base = origin.replace(/\/$/, "");
+  const normalizedPath =
+    path === "/" ? "" : path.startsWith("/") ? path : `/${path}`;
   return `${base}${normalizedPath}`;
 }
 
